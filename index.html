@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMG BANK | بانک دیجیتال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span>KMG</span>
+            <small>BANK</small>
+        </div>
+
+        <div class="status">
+            <span class="online"></span>
+            سیستم فعال
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="subtitle">WELCOME TO THE FUTURE</p>
+
+                <h1>
+                    بانک دیجیتال
+                    <span>KMG</span>
+                </h1>
+
+                <p class="description">
+                    مدیریت حساب، انتقال اعتبار و خرید
+                    با سیستم اختصاصی MG
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn"
+                        onclick="showPage('register')">
+                        افتتاح حساب
+                    </button>
+
+                    <button class="secondary-btn"
+                        onclick="showPage('login')">
+                        ورود به حساب
+                    </button>
+                </div>
+            </div>
+
+            <div class="bank-card">
+                <div class="card-top">
+                    <span>KMG BANK</span>
+                    <span>MG</span>
+                </div>
+
+                <div class="chip">▦</div>
+
+                <div class="card-number">
+                    XXXX XXXX XXXX XXXX
+                </div>
+
+                <div class="card-bottom">
+                    <span>VIRTUAL BANK CARD</span>
+                    <strong>KMG</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="services">
+            <h2>خدمات بانک</h2>
+
+            <div class="service-grid">
+
+                <div class="service">
+                    <span>💳</span>
+                    <h3>کارت دیجیتال</h3>
+                    <p>کارت اختصاصی KMG</p>
+                </div>
+
+                <div class="service">
+                    <span>💸</span>
+                    <h3>انتقال وجه</h3>
+                    <p>انتقال اعتبار MG</p>
+                </div>
+
+                <div class="service">
+                    <span>🏦</span>
+                    <h3>مدیریت حساب</h3>
+                    <p>مدیریت موجودی مجازی</p>
+                </div>
+
+                <div class="service">
+                    <span>🛒</span>
+                    <h3>فروشگاه</h3>
+                    <p>خرید محصولات دیجیتال</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="auth-section" id="authSection">
+
+            <div class="auth-box" id="register">
+
+                <h2>افتتاح حساب KMG</h2>
+                <p>ساخت حساب کاربری جدید</p>
+
+                <input type="text"
+                    id="regName"
+                    placeholder="نام و نام خانوادگی">
+
+                <input type="text"
+                    id="regUsername"
+                    placeholder="نام کاربری">
+
+                <input type="password"
+                    id="regPassword"
+                    placeholder="رمز عبور">
+
+                <input type="tel"
+                    id="regPhone"
+                    placeholder="شماره موبایل (اختیاری)">
+
+                <button class="primary-btn"
+                    onclick="registerUser()">
+                    ایجاد حساب
+                </button>
+
+                <p class="switch">
+                    حساب داری؟
+                    <a onclick="showPage('login')">ورود</a>
+                </p>
+
+            </div>
+
+            <div class="auth-box" id="login">
+
+                <h2>ورود به KMG</h2>
+                <p>به حساب خود وارد شوید</p>
+
+                <input type="text"
+                    id="loginUsername"
+                    placeholder="نام کاربری">
+
+                <input type="password"
+                    id="loginPassword"
+                    placeholder="رمز عبور">
+
+                <button class="primary-btn"
+                    onclick="loginUser()">
+                    ورود به حساب
+                </button>
+
+                <p class="switch">
+                    حساب نداری؟
+                    <a onclick="showPage('register')">
+                        افتتاح حساب
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="logo">KMG BANK</div>
+        <p>© 2026 KMG Digital Banking</p>
+        <small>MG یک واحد اعتبار مجازی و آزمایشی است.</small>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

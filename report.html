@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ثبت گزارش | RUBIKA REPORT</title>
+  
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #080d1b;
+      color: white;
+      font-family: Tahoma;
+    }
+    
+    .container {
+      max-width: 480px;
+      margin: 25px auto;
+    }
+    
+    h2 {
+      color: #22caff;
+      text-align: center;
+    }
+    
+    .card {
+      background: #111d35;
+      border: 1px solid #203c61;
+      border-radius: 18px;
+      padding: 22px;
+    }
+    
+    label {
+      display: block;
+      margin: 18px 0 9px;
+      color: #b9cce8;
+      font-size: 13px;
+    }
+    
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px;
+      background: #080f20;
+      border: 1px solid #31547c;
+      border-radius: 10px;
+      color: white;
+      outline: none;
+      font-family: Tahoma;
+    }
+    
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+    
+    input:focus,
+    textarea:focus {
+      border-color: #22caff;
+    }
+    
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(100deg, #087dff, #00c9ff);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    
+    #result {
+      text-align: center;
+      margin-top: 15px;
+      color: #22caff;
+    }
+  </style>
+</head>
+
+<body>
+  
+  <div class="container">
+    
+    <h2>📝 ثبت گزارش جدید</h2>
+    
+    <div class="card">
+      
+      <form id="reportForm">
+        
+        <label>نام شخص یا صاحب کانال</label>
+        <input id="name" type="text" required placeholder="نام را وارد کنید">
+        
+        <label>آیدی کانال روبیکا</label>
+        <input id="channel" type="text" required placeholder="آیدی کانال">
+        
+        <label>موضوع گزارش</label>
+        <select id="reason" required>
+          <option value="">انتخاب موضوع</option>
+          <option>محتوای گمراه‌کننده</option>
+          <option>نقض قوانین پلتفرم</option>
+          <option>تبلیغات مزاحم</option>
+          <option>موضوع دیگر</option>
+        </select>
+        
+        <label>توضیحات تکمیلی</label>
+        <textarea id="description" required placeholder="جزئیات و شواهد قابل بررسی را بنویسید"></textarea>
+        
+        <button type="submit">
+          ثبت گزارش
+        </button>
+        
+      </form>
+      
+      <div id="result"></div>
+      
+    </div>
+  </div>
+  
+  <script>
+    document.getElementById("reportForm")
+      .addEventListener("submit", function(e) {
+        
+        e.preventDefault();
+        
+        const report = {
+          name: document.getElementById("name").value,
+          channel: document.getElementById("channel").value,
+          reason: document.getElementById("reason").value,
+          description: document.getElementById("description").value
+        };
+        
+        localStorage.setItem(
+          "draftReport",
+          JSON.stringify(report)
+        );
+        
+        document.getElementById("result").innerText =
+          "گزارش به‌صورت پیش‌نویس ذخیره شد.";
+        
+      });
+  </script>
+  
+</body>
+
+</html>
